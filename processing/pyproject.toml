@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polyte-process"
+version = "0.1.0"
+description = "Turn a photo set into a textured low-poly OBJ with COLMAP and OpenMVS."
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Naaylla Rahmoune"}]
+dependencies = [
+    "numpy>=1.26,<3",
+    "Pillow>=10.2",
+    "meshoptimizer>=0.2.20a4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+polyte-process = "polyte_process.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["polyte_process*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
