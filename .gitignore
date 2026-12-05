@@ -1,0 +1,95 @@
+# Flutter and Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+coverage/
+*.g.dart
+
+# Android
+local.properties
+.gradle/
+capture_app/android/app/debug/
+capture_app/android/app/profile/
+capture_app/android/app/release/
+*.keystore
+*.jks
+key.properties
+
+# iOS
+Pods/
+.cocoapods/
+.symlinks/
+xcuserdata/
+DerivedData/
+*.xcuserstate
+capture_app/ios/Flutter/Generated.xcconfig
+capture_app/ios/Flutter/flutter_export_environment.sh
+capture_app/ios/Flutter/ephemeral/
+capture_app/ios/Runner/GeneratedPluginRegistrant.h
+capture_app/ios/Runner/GeneratedPluginRegistrant.m
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Windows
+Thumbs.db
+ehthumbs.db
+desktop.ini
+*.lnk
+
+# Photo sets, captures and generated models
+samples/*/
+samples/**/*.jpg
+samples/**/*.jpeg
+samples/**/*.png
+samples/**/*.heic
+samples/**/*.zip
+*.zip
+*.obj
+*.mtl
+*.ply
+*.glb
+*.gltf
+*.fbx
+*.stl
+*.usdz
+!docs/images/
+!docs/images/**
+
+# Local outputs
+output/
+outputs/
+polyte_work/
+*.log
+
+# Secrets and environment files
+.env
+.env.*
+secrets.*
+*.secret
+*.key
+*.pem
+*.p12
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
