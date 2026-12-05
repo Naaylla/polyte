@@ -1,0 +1,39 @@
+name: iOS Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.2"
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        working-directory: capture_app
+        run: flutter pub get
+      - name: Analyze
+        working-directory: capture_app
+        run: flutter analyze
+      - name: Test
+        working-directory: capture_app
+        run: flutter test
+      - name: Build unsigned iOS app
+        working-directory: capture_app
+        run: flutter build ios --release --no-codesign
+      - name: Package unsigned IPA
+        working-directory: capture_app
+        run: |
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -r PolyteCapture-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PolyteCapture-unsigned-ipa
+          path: capture_app/PolyteCapture-unsigned.ipa
+          if-no-files-found: error
